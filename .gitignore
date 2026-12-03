@@ -1,0 +1,13 @@
+# LaTeX build output
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+
+# Private: photos and the PDF that embeds one
+*.JPG
+*.jpg
+*.png
+CV-photo.pdf

@@ -1,0 +1,267 @@
+\documentclass[
+    % Uncomment the following for more compact font size and spacing
+    % compact
+]{llresume}
+
+\raggedbottom
+
+
+
+% Use the following commands to change the document's colors
+\definecolor{accentcolor}{HTML}{8D281E}
+\definecolor{fillcolor}{HTML}{E4EDDE}
+\definecolor{headingcolor}{HTML}{1C6336}
+
+% Define custom commands, if needed
+\renewcommand{\emph}[1]{{\bfseries\color{accentcolor}#1}}
+
+% Two fixed columns with the class's dotted rule drawn between them.
+% Replaces multicols, which splits these unbreakable section boxes unpredictably.
+\newlength{\cvcolwidth}
+\setlength{\cvcolwidth}{\dimexpr(\textwidth-1.4cm)/2\relax}
+\newsavebox{\cvleftbox}
+\newsavebox{\cvrightbox}
+\NewDocumentEnvironment{leftcolumn}{}
+    {\begin{lrbox}{\cvleftbox}\begin{minipage}[t]{\cvcolwidth}\vspace{0pt}\cvmirror}
+    {\end{minipage}\end{lrbox}\global\setbox\cvleftbox\box\cvleftbox}
+\NewDocumentEnvironment{rightcolumn}{}
+    {\begin{lrbox}{\cvrightbox}\begin{minipage}[t]{\cvcolwidth}\vspace{0pt}}
+    {\end{minipage}\end{lrbox}\global\setbox\cvrightbox\box\cvrightbox}
+\NewDocumentCommand{\printcolumns}{}{%
+    \par\vskip\panemargin\noindent%
+    \usebox{\cvleftbox}\hfill%
+    \begin{tikzpicture}[baseline=0pt]
+        \pgfmathsetlengthmacro{\cvrule}{max(\dp\cvleftbox,\dp\cvrightbox)}
+        \draw[accentcolor, line width=\graphiclinewidth, line cap=round,
+              dash pattern=on 0pt off 4pt] (0,1.5ex) -- (0,-\cvrule);
+    \end{tikzpicture}%
+    \hfill\usebox{\cvrightbox}%
+}
+
+% Slightly tighter vertical rhythm than the class default, so two full
+% columns fit on one page without switching to the cramped compact mode
+\setlength{\mainsectionmargin}{2.2ex}
+\setlength{\mainentrymargin}{2.4ex}
+
+\makeatletter
+% The left column mirrors toward the center divider: right-aligned text, section
+% tags pointing right, icons and bullets on the inner edge. The class does this
+% through multicols, which this layout no longer uses, so it is set per column.
+\NewDocumentCommand{\cvmirror}{}{\setboolean{@rightalign}{true}}
+
+\RenewDocumentEnvironment{mainsection}{m}
+    {%
+        \begin{containerbox}%
+        \vspace{\mainsectionmargin}%
+        \def\@sectitle{{\bfseries\color{headingcolor}\MakeUppercase{#1}\par}}%
+        \ifthenelse{\boolean{@rightalign}}%
+            {\raggedleft\begin{sectitlebox}[right]\@sectitle\end{sectitlebox}}%
+            {\raggedright\begin{sectitlebox}\@sectitle\end{sectitlebox}}%
+        \par%
+    }
+    {%
+        \vspace{\mainsectionmargin}%
+        \end{containerbox}%
+    }
+
+% \point{<text>}: one point of an entry, as its own short paragraph that
+% follows the column's alignment, with a small gap between points
+\NewDocumentCommand{\point}{+m}{%
+    \vskip3pt%
+    #1\par%
+}
+
+% \lang{<language>}{<level>}: two per row, level as a small accent label
+\NewDocumentCommand{\lang}{m m}{%
+    \parbox[t]{0.495\linewidth}{%
+        \ifthenelse{\boolean{@rightalign}}%
+            {\raggedleft{\small\color{accentcolor}#2}\enspace\makebox[4.2em][r]{#1}}%
+            {\raggedright\makebox[4.2em][l]{#1}{\small\color{accentcolor}#2}}%
+    }%
+}
+\makeatother
+
+% \job{<title>}{<organization>}{<dates>}{<\point ...>}
+% Organization and dates sit right under the title, in the class's own info-line
+% style, so jobs and education read the same and ATS parsers keep them together
+\NewDocumentCommand{\job}{m m m +m}{%
+    \vskip\mainentrymargin%
+    {\bfseries #1}\par%
+    \vskip\mainentrycomponentsmargin%
+    {\color{accentcolor}\infoPlace{#2}\infoDate{#3}}%
+    \vskip1pt%
+    #4%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Personal information
+%
+% For contacts and other info, you can use \infoGeneric{<icon>}{<text>}[<link>]
+% to add a line of information, or one of the following shortcuts in the form
+% \info<Shortcut>{<text>}[<link>]:
+%
+% \infoEmail          \infoDate           \infoLinkedin       \infoBook
+% \infoPhone          \infoPlace          \infoGithub         \infoAuthor
+% \infoAddress        \infoLink           \infoInstagram      \infoTools
+% \infoBirthday       \infoHomepage       \infoFlickr
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% First name, last name, and optional pronouns
+\name{Elahi}{Concha}[he/him]
+
+% Profile photo, only in the photo version (CV-photo.tex defines \withphoto)
+\ifdefined\withphoto\photo{photo.jpg}\setlength{\photosize}{1.8cm}\fi
+
+% Contacts and other info
+\personalinfo{
+    \infoAddress{Barcelona}
+    \infoEmail{elahi96cat@gmail.com}[mailto:elahi96cat@gmail.com]
+    \infoLinkedin{www.linkedin.com/in/elahi-concha}[https://www.linkedin.com/in/elahi-concha]
+    \infoGithub{github.com/Elahi-cs}[https://github.com/Elahi-cs]
+}
+
+% Tag line
+\tagline{
+    Backend and DevOps engineer pursuing an \emph{MSc in Cybersecurity} at UPC (June 2027). I build
+    Django APIs, containerized services, and CI/CD pipelines with SAST and SCA scanning, most recently
+    for EU-funded air traffic research. My bachelor's thesis in Sweden made distributed simulations
+    5x faster, with up to 88\% lower latency.
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Main pane
+%
+% Each section of the main pane is enclosed within an environment of the form
+% \begin{mainsection}{<section title>} ... \end{mainsection}
+%
+% Available commands:
+%
+% \entryJob{<title>}[<descr>]{<location>}{<date>}
+% \entryPub{<title>}[<descr>]{<authors>}{<journal/conference>}{<DOI/link>}
+% \entrySkills[<title>]{<list of skills>}
+% \entryTags[<title>]{<list of tags>}
+% \entryGeneric{<title>}[<descr>][<info>][<info>][<info>]
+%
+% Skill and tag commands:
+%
+% \skill{<name>}{<score>}
+% \simpleskill[<icon>]{<name>}
+% \boxedtag[<icon>]{<name>}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\makeheader
+
+\vspace{-5pt}
+\begin{leftcolumn}
+    \begin{mainsection}{Work experience}
+        \job
+            {Backend \& DevOps Engineer}
+            {Sparsity Technologies, Barcelona}
+            {Apr 2024 -- Sep 2026}
+            {%
+            \point{Developed \emph{Django REST} APIs and Docker services for the
+                EU SESAR projects SIGN-AIR and Travel Wise}
+            \point{Built Bitbucket pipelines running tests, \emph{SAST and SCA} on every
+                pull request}
+            \point{Prototyped graph neural networks for air traffic decisions on
+                GRAPH-DECIDE, as the link to its academic and EUROCONTROL advisors,
+                bringing in their expertise when the work needed it}
+            \point{Shared LLM and agentic workflows across the company}
+            }
+        \job
+            {Software Engineer (Bachelor's Thesis)}
+            {Pitch Technologies, Linköping, Sweden}
+            {Jan 2025 -- Jun 2025}
+            {%
+            \point{Extended the HLA API for distributed simulations: \emph{5x throughput}
+                and up to \emph{88\% lower latency}}
+            }
+        \job
+            {Software Developer \& DevOps Intern}
+            {Computer Architecture Department, UPC}
+            {Nov 2023 -- Mar 2024}
+            {%
+            \point{Built the Django back end and Gitea CI/CD (tests, SCA) for a
+                \emph{decentralized identity} management system}
+            }
+        \job
+            {Software Developer Intern}
+            {UTG-CNTIC, UPC}
+            {Jan 2023 -- Nov 2023}
+            {%
+            \point{Extended the document submission app used by every incoming
+                student of the UPC Faculty of Informatics (Django, Docker, GitLab CI/CD)}
+            }
+    \end{mainsection}
+
+    \begin{mainsection}{Languages}
+        \vskip\mainentrymargin
+        \lang{Catalan}{Native}\lang{Spanish}{Native}\par
+        \lang{English}{C2}\lang{Swedish}{B1}\par
+        \lang{French}{A2}\par
+    \end{mainsection}
+\end{leftcolumn}
+\begin{rightcolumn}
+    \begin{mainsection}{Education}
+        \job
+            {MSc Cybersecurity}
+            {Universitat Politècnica de Catalunya (UPC)}
+            {Sep 2026 -- Jun 2027}
+            {%
+            \point{Network Security, Application Security, Malware, Data Protection,
+                Traffic Monitoring \& Analysis, Blockchain}
+            }
+        \job
+            {BSc Computer Engineering (Software)}
+            {Universitat Politècnica de Catalunya (UPC)}
+            {2021 -- 2025}
+            {%
+            \point{Final year and thesis on exchange in Linköping, Sweden}
+            }
+    \end{mainsection}
+
+    \begin{mainsection}{Projects}
+        \entryGeneric
+            {Kofre, secure banking app}
+            [MSc group project, graded 10/10. Hardened a vulnerable Django and Vue
+            app to \emph{OWASP ASVS 5.0}: Argon2id, OIDC with PKCE, AES-256-GCM
+            field encryption, XACML, and security scanners in CI]
+            [\infoGithub{ainagomila/AS-Project}[https://github.com/ainagomila/AS-Project]]
+        \entryGeneric
+            {Exercism C++ track}
+            [Two merged open source contributions to the learning platform]
+            [\infoGithub{exercism/cpp}[https://github.com/exercism/cpp/pull/903]]
+        \entryGeneric
+            {GeoConcert}
+            [Flask app plotting concerts on a world map with the Ticketmaster API]
+            [\infoGithub{Elahi-cs/GeoConcert}[https://github.com/Elahi-cs/geoconcert]]
+    \end{mainsection}
+
+    \begin{mainsection}{Skills}
+        \entrySkills[Programming]{
+            \simpleskill{Python}
+            \simpleskill{C/C++}
+            \simpleskill{JavaScript}
+            \simpleskill{Java}
+            \simpleskill{SQL}
+        }
+        \entrySkills[Tools]{
+            \simpleskill{Linux}
+            \simpleskill{Bash}
+            \simpleskill{Git}
+            \simpleskill{Docker}
+            \simpleskill{Django}
+            \simpleskill{Bitbucket}
+            \simpleskill{GitLab CI}
+            \simpleskill{Gitea CI}
+            \simpleskill{SAST \& SCA}
+        }
+    \end{mainsection}
+
+
+\end{rightcolumn}
+\printcolumns
+
+\end{document}
