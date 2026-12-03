@@ -1,0 +1,3 @@
+#!/bin/sh
+# Clean LaTeX build byproducts after every commit.
+exec "$(git rev-parse --show-toplevel)/clean.sh"

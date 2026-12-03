@@ -8,6 +8,7 @@ LaTeX CV built on the `llresume` class. Keep it to one A4 page.
 - `CV-photo.tex`: defines `\withphoto` and inputs `CV.tex` to build the version with the profile photo.
 - `versions/`: git-ignored tailored versions of the CV, one folder each (e.g. `versions/warwick/`, `versions/ineco/`), as standalone copies of `CV.tex`, alongside that application's other documents such as motivation letters. Never commit them. Build from inside the folder with `TEXINPUTS=../..:` so `llresume.cls` and `photo.jpg` resolve.
 - `llresume.cls`: vendored class, left unmodified. Overrides live in the `CV.tex` preamble.
+- `clean.sh`: deletes LaTeX build byproducts (`.aux`, `.log`, `.fls`, `.fdb_latexmk`, …) in the repo and `versions/`, keeping PDFs. `.githooks/post-commit` runs it after every commit; enable it in a fresh clone with `git config core.hooksPath .githooks`.
 - `photo.jpg`: square crop of the original photo, used by the photo version. It is git-ignored, as are `CV-photo.pdf` and every other image: the repo is public and the photo stays private.
 
 ## Build
