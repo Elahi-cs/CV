@@ -10,4 +10,7 @@
 *.JPG
 *.jpg
 *.png
-CV-photo.pdf
+*-photo.pdf
+
+# Local tailored versions of the CV
+versions/
